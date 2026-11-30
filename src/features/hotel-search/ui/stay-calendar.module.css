@@ -1,0 +1,17 @@
+.calendar {
+  --rdp-accent-color: #0f766e;
+  --rdp-accent-background-color: #ccfbf1;
+  --rdp-day-width: clamp(2.15rem, 11vw, 2.75rem);
+  --rdp-day-height: 2.75rem;
+  --rdp-day_button-width: var(--rdp-day-width);
+  --rdp-day_button-height: var(--rdp-day-height);
+  --rdp-nav_button-width: 2.5rem;
+  --rdp-nav_button-height: 2.5rem;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.calendar :global(.rdp-day_button):enabled:hover {
+  background-color: var(--rdp-accent-background-color);
+}
