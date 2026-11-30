@@ -1,0 +1,39 @@
+import { searchHotels } from "../api/search-hotels";
+import type { HotelSearch } from "../model/search";
+import { HotelCard } from "./hotel-card";
+import { formatCount } from "./hotel-result-format";
+import { ResultNotice } from "./result-notice";
+import { RetrySearchButton } from "./retry-search-button";
+
+export async function HotelResults({ search }: { search: HotelSearch }) {
+  const result = await searchHotels(search);
+
+  if (!result.ok) {
+    return (
+      <ResultNotice
+        error
+        heading="دریافت نتایج ممکن نشد"
+        description="ارتباط با سرویس جست‌وجو برقرار نشد. مشخصات سفر حفظ شده‌اند."
+        action={<RetrySearchButton />}
+      />
+    );
+  }
+
+  if (result.offers.length === 0) {
+    return (
+      <ResultNotice
+        heading="هتل قابل نمایش پیدا نشد"
+        description="برای این تاریخ‌ها و تعداد اتاق و مسافر، گزینه‌ای در فهرست آزمایشی موجود نیست. تاریخ سفر یا تعداد اتاق‌ها را تغییر دهید و دوباره جست‌وجو کنید."
+      />
+    );
+  }
+
+  return (
+    <>
+      <p role="status" className="mb-3 text-sm font-bold text-slate-700">{formatCount(result.offers.length)} هتل موجود</p>
+      <ul role="list" aria-label="هتل‌های موجود" className="grid gap-3">
+        {result.offers.map((offer) => <li key={offer.id}><HotelCard offer={offer} /></li>)}
+      </ul>
+    </>
+  );
+}
