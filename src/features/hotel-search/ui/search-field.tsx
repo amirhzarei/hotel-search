@@ -1,9 +1,6 @@
 import type { ReactNode } from "react";
 import type { SearchField as FieldName } from "../model/search";
 
-export const searchControlClassName =
-  "min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-start text-sm text-slate-950 hover:border-teal-700 aria-invalid:border-rose-700 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-600 sm:text-base";
-
 export function searchFieldAttributes(name: FieldName, error?: string) {
   const id = `hotel-${name}`;
   return {

@@ -48,13 +48,13 @@ export function HotelSearchForm({ initial, initialErrors, today }: {
           </SearchSelect>
         </div>
         <StayDates initialCheckIn={initial.checkIn} initialCheckOut={initial.checkOut} today={today} errors={errors} onChange={clearError} />
-        <SearchSelect name="rooms" label="اتاق"
+        <SearchSelect name="rooms" label="تعداد اتاق"
           defaultValue={roomCounts.includes(initial.rooms) ? initial.rooms : ""}
           error={errors.rooms} onChange={() => { clearError("rooms"); clearError("guests"); }}>
           <option value="" disabled>انتخاب تعداد</option>
           {roomOptions}
         </SearchSelect>
-        <SearchSelect name="guests" label="مسافر"
+        <SearchSelect name="guests" label="تعداد مسافران"
           defaultValue={guestCounts.includes(initial.guests) ? initial.guests : ""}
           error={errors.guests} onChange={() => clearError("guests")}>
           <option value="" disabled>انتخاب تعداد</option>

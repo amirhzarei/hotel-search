@@ -27,7 +27,7 @@ export function readOfferOptions(query: SearchQuery): OfferOptions {
     maxPrice: readParameter(query.maxPrice),
     sort: readParameter(query.sort),
     stars,
-  }).options;
+  });
 }
 
 export function searchValues(search: HotelSearch): SearchInput {

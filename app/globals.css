@@ -1,15 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: Tahoma, Arial, sans-serif;
+  --font-sans: "Vazirmatn Variable", Tahoma, Arial, sans-serif;
 }
 
 @layer base {
   body {
-    @apply min-h-screen bg-slate-50 text-slate-950 antialiased;
+    @apply min-h-screen bg-slate-50 font-sans text-slate-950 antialiased;
   }
 
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-teal-700;
+  }
+}
+
+@layer components {
+  .field-control {
+    @apply min-h-12 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 text-start text-sm font-medium text-slate-950 transition-colors enabled:hover:border-teal-700 enabled:hover:bg-white aria-invalid:border-rose-700 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-600;
+  }
+
+  .field-select {
+    @apply appearance-none pe-9;
+  }
+
+  .field-select:has(option[value=""]:checked) {
+    @apply text-slate-600;
+  }
+
+  .field-chevron {
+    @apply pointer-events-none size-2 shrink-0 rotate-45 border-b-[1.5px] border-r-[1.5px] border-current text-slate-600;
   }
 }

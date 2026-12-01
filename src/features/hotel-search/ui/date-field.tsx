@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import { formatStayDate, type IsoDate } from "../model/stay-date";
-import { SearchField, searchControlClassName, searchFieldAttributes } from "./search-field";
+import { SearchField, searchFieldAttributes } from "./search-field";
 
 const StayCalendar = dynamic(() => import("./stay-calendar").then((module) => module.StayCalendar), {
   ssr: false,
@@ -38,7 +38,7 @@ export function DateField({ name, label, value, min, max, today, error, unavaila
       <button
         {...attributes}
         type="button"
-        className={searchControlClassName}
+        className="field-control flex items-center justify-between gap-2"
         aria-haspopup="dialog"
         aria-controls={dialogId}
         aria-expanded={isOpen}
@@ -46,9 +46,10 @@ export function DateField({ name, label, value, min, max, today, error, unavaila
         onClick={open}
         disabled={unavailable}
       >
-        <span id={valueId} className={value ? undefined : "text-slate-600"}>
-          {value ? formatStayDate(value) : unavailable ? "ابتدا ورود را انتخاب کنید" : "انتخاب تاریخ"}
+        <span id={valueId} className={value ? "min-w-0" : "min-w-0 text-slate-600"}>
+          {value ? formatStayDate(value) : unavailable ? "ابتدا تاریخ ورود" : "انتخاب تاریخ"}
         </span>
+        <span aria-hidden="true" className="field-chevron -translate-y-0.5" />
       </button>
       <dialog
         id={dialogId}

@@ -1,9 +1,14 @@
 "use client";
 
 import { DayPicker } from "@daypicker/persian";
+import { MonthsDropdown, type DropdownProps } from "@daypicker/react";
 import "@daypicker/react/style.css";
 import { fromCalendarDate, toCalendarDate, type IsoDate } from "../model/stay-date";
 import styles from "./stay-calendar.module.css";
+
+function AvailableMonths({ options, ...props }: DropdownProps) {
+  return <MonthsDropdown {...props} options={options?.filter(({ disabled }) => !disabled)} />;
+}
 
 export function StayCalendar({ value, min, max, today, onSelect }: {
   value?: IsoDate;
@@ -24,6 +29,13 @@ export function StayCalendar({ value, min, max, today, onSelect }: {
       mode="single"
       required
       autoFocus
+      captionLayout="dropdown"
+      navLayout="after"
+      components={{ MonthsDropdown: AvailableMonths }}
+      labels={{
+        labelMonthDropdown: () => "انتخاب ماه",
+        labelYearDropdown: () => "انتخاب سال",
+      }}
       selected={selected}
       defaultMonth={selected ?? firstDay}
       today={toCalendarDate(today)}

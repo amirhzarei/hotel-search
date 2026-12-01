@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { SearchField as FieldName } from "../model/search";
-import { SearchField, searchControlClassName, searchFieldAttributes } from "./search-field";
+import { ControlSelect } from "./control-select";
+import { SearchField, searchFieldAttributes } from "./search-field";
 
 export function SearchSelect({ name, label, defaultValue, error, onChange, children }: {
   name: Extract<FieldName, "destination" | "rooms" | "guests">;
@@ -12,15 +13,14 @@ export function SearchSelect({ name, label, defaultValue, error, onChange, child
 }) {
   return (
     <SearchField name={name} label={label} error={error}>
-      <select
+      <ControlSelect
         {...searchFieldAttributes(name, error)}
-        className={`${searchControlClassName} cursor-pointer`}
         name={name}
         defaultValue={defaultValue}
         onChange={onChange}
       >
         {children}
-      </select>
+      </ControlSelect>
     </SearchField>
   );
 }
