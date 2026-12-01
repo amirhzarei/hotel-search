@@ -6,7 +6,7 @@ import { parseOfferOptions } from "./offer-options";
 import type { HotelSearch } from "./search";
 import { searchHref } from "./search-query";
 
-export function useOfferControls(search: HotelSearch) {
+export function useOfferControls(search: HotelSearch, onApply: () => void) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
@@ -23,9 +23,15 @@ export function useOfferControls(search: HotelSearch) {
     });
 
     const href = searchHref(search, options);
-    if (href !== `/${window.location.search}`) {
-      startTransition(() => router.push(href, { scroll: false }));
+    if (href === `/${window.location.search}`) {
+      onApply();
+      return;
     }
+
+    startTransition(() => {
+      router.push(href, { scroll: false });
+      onApply();
+    });
   }
 
   return { isPending, apply };

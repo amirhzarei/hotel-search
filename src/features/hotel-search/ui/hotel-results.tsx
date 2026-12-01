@@ -1,15 +1,20 @@
-import { searchHotels } from "../api/search-hotels";
+import Link from "next/link";
+import type { HotelSearchResponse } from "../model/hotel-offer";
 import type { OfferOptions } from "../model/offer-options";
 import { rankOffers } from "../model/rank-offers";
 import type { HotelSearch } from "../model/search";
+import { searchHref } from "../model/search-query";
 import { HotelCard } from "./hotel-card";
 import { formatCount } from "./hotel-result-format";
-import { OfferControls } from "./offer-controls";
 import { ResultNotice } from "./result-notice";
 import { RetrySearchButton } from "./retry-search-button";
 
-export async function HotelResults({ search, options }: { search: HotelSearch; options: OfferOptions }) {
-  const result = await searchHotels(search);
+export async function HotelResults({ search, options, response }: {
+  search: HotelSearch;
+  options: OfferOptions;
+  response: Promise<HotelSearchResponse>;
+}) {
+  const result = await response;
 
   if (!result.ok) {
     return (
@@ -34,11 +39,10 @@ export async function HotelResults({ search, options }: { search: HotelSearch; o
   const offers = rankOffers(result.offers, options);
   return (
     <>
-      <OfferControls search={search} applied={options} offerPrices={result.offers.map(({ totalStayPrice }) => totalStayPrice)} />
       {offers.length ? (
         <>
           <p role="status" className="mb-3 text-sm font-bold text-slate-700">{formatCount(offers.length)} هتل موجود</p>
-          <ul role="list" aria-label="هتل‌های موجود" className="grid gap-3">
+          <ul role="list" aria-label="هتل‌های موجود" className="grid gap-3 [overflow-anchor:none]">
             {offers.map((offer) => <li key={offer.id}><HotelCard offer={offer} /></li>)}
           </ul>
         </>
@@ -46,6 +50,10 @@ export async function HotelResults({ search, options }: { search: HotelSearch; o
         <ResultNotice
           heading="هیچ هتلی با این فیلترها پیدا نشد"
           description="بازهٔ قیمت یا تعداد ستاره را تغییر دهید تا گزینه‌های بیشتری ببینید."
+          action={<Link href={searchHref(search, { stars: [], sort: options.sort })} scroll={false} prefetch={false}
+            className="inline-flex min-h-11 items-center rounded-xl border border-teal-700 px-4 text-sm font-bold text-teal-800 hover:bg-teal-50">
+            پاک کردن فیلترها
+          </Link>}
         />
       )}
     </>

@@ -36,7 +36,7 @@ export function DestinationField({ initialValue, error, onChange }: {
           </Combobox.Trigger>
         </Combobox.InputGroup>
         <Combobox.Portal>
-          <Combobox.Positioner sideOffset={6} collisionPadding={8} className="z-30 w-[var(--anchor-width)]">
+          <Combobox.Positioner sideOffset={6} collisionPadding={8} className="z-50 w-[var(--anchor-width)]">
             <Combobox.Popup className="field-menu">
               <Combobox.Empty>
                 <p className="px-3 py-2 text-sm text-slate-600">شهری با این نام پیدا نشد.</p>

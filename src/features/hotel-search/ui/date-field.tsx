@@ -3,9 +3,10 @@
 import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import { formatStayDate, type IsoDate } from "../model/stay-date";
+import { loadCalendar, preloadCalendar } from "./calendar-loader";
 import { SearchField, searchFieldAttributes } from "./search-field";
 
-const StayCalendar = dynamic(() => import("./stay-calendar").then((module) => module.StayCalendar), {
+const StayCalendar = dynamic(loadCalendar, {
   ssr: false,
   loading: () => <p role="status" className="grid min-h-64 place-items-center text-slate-700">در حال باز کردن تقویم…</p>,
 });
@@ -44,6 +45,7 @@ export function DateField({ name, label, value, min, max, today, error, unavaila
         aria-expanded={isOpen}
         aria-labelledby={`${attributes.id}-label ${valueId}`}
         onClick={open}
+        onPointerEnter={unavailable ? undefined : preloadCalendar}
         disabled={unavailable}
       >
         <span id={valueId} className={value ? "min-w-0" : "min-w-0 text-slate-600"}>
@@ -58,6 +60,9 @@ export function DateField({ name, label, value, min, max, today, error, unavaila
         className="fixed inset-0 m-auto max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1rem)] max-w-sm overflow-y-auto rounded-2xl bg-white p-3 text-slate-950 shadow-2xl backdrop:bg-slate-950/60 sm:p-5"
         onClose={(event) => {
           if (!event.currentTarget.open) setIsOpen(false);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") event.stopPropagation();
         }}
       >
         <div className="mb-3 flex items-center justify-between gap-3">

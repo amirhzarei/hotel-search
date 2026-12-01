@@ -20,7 +20,7 @@ export function ControlSelect({ name, defaultValue, options, placeholder, onChan
         <DropdownChevron />
       </Select.Trigger>
       <Select.Portal>
-        <Select.Positioner alignItemWithTrigger={false} sideOffset={6} collisionPadding={8} className="z-30 w-[var(--anchor-width)]">
+        <Select.Positioner alignItemWithTrigger={false} sideOffset={6} collisionPadding={8} className="z-50 w-[var(--anchor-width)]">
           <Select.Popup className="field-menu">
             <Select.List>
               {options.map(({ value, label }) => (

@@ -4,6 +4,7 @@ import {
   readSearchQuery,
   searchDefaults,
   searchFields,
+  SearchNavigation,
   todayInTehran,
   validateSearch,
   type SearchQuery,
@@ -20,14 +21,17 @@ export async function HotelSearchPage({ searchParams }: { searchParams: Promise<
   const search = result?.ok ? result.search : undefined;
 
   return (
-    <HotelSearchShell>
-      <HotelSearchForm
-        key={JSON.stringify(searchFields.map((field) => initial[field]))}
-        initial={initial}
-        initialErrors={result && !result.ok ? result.errors : {}}
-        today={today}
-      />
-      {search ? <SearchResultsSection search={search} options={readOfferOptions(query)} /> : null}
+    <HotelSearchShell hasSearch={Boolean(search)}>
+      <SearchNavigation>
+        {search ? <SearchResultsSection search={search} options={readOfferOptions(query)} today={today} /> : (
+          <HotelSearchForm
+            key={JSON.stringify(searchFields.map((field) => initial[field]))}
+            initial={initial}
+            initialErrors={result && !result.ok ? result.errors : {}}
+            today={today}
+          />
+        )}
+      </SearchNavigation>
     </HotelSearchShell>
   );
 }

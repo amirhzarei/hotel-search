@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition, type FormEvent } from "react";
 import { searchFields, validateSearch, type SearchErrors, type SearchField, type SearchInput } from "./search";
 import { searchHref, searchMatchesQuery } from "./search-query";
+import { useSearchNavigation } from "./search-navigation";
 import { todayInTehran } from "./stay-date";
 
 function readForm(form: HTMLFormElement): SearchInput {
@@ -17,10 +18,11 @@ function readForm(form: HTMLFormElement): SearchInput {
   };
 }
 
-export function useHotelSearchForm(initialErrors: SearchErrors) {
+export function useHotelSearchForm(initialErrors: SearchErrors, onSubmitValid?: () => void) {
   const [errors, setErrors] = useState(initialErrors);
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
+  const navigation = useSearchNavigation();
 
   function clearError(field: SearchField) {
     setErrors((previous) => {
@@ -47,9 +49,13 @@ export function useHotelSearchForm(initialErrors: SearchErrors) {
 
     setErrors({});
     const currentQuery = new URLSearchParams(window.location.search);
+    const sameSearch = searchMatchesQuery(result.search, currentQuery);
+    const href = searchHref(result.search);
+    if (!sameSearch) navigation?.requestFocus(href);
+    onSubmitValid?.();
     startTransition(() => {
-      if (searchMatchesQuery(result.search, currentQuery)) router.refresh();
-      else router.push(searchHref(result.search), { scroll: false });
+      if (sameSearch) router.refresh();
+      else router.push(href, { scroll: false });
     });
   }
 

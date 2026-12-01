@@ -4,6 +4,7 @@ import { DestinationField } from "./destination-field";
 import { maxGuests, maxRooms, type SearchErrors, type SearchInput } from "../model/search";
 import type { IsoDate } from "../model/stay-date";
 import { useHotelSearchForm } from "../model/use-hotel-search-form";
+import { preloadCalendar } from "./calendar-loader";
 import { SearchSelect } from "./search-select";
 import { StayDates } from "./stay-dates";
 
@@ -18,12 +19,15 @@ function countOptions(counts: string[]) {
 const roomOptions = countOptions(roomCounts);
 const guestOptions = countOptions(guestCounts);
 
-export function HotelSearchForm({ initial, initialErrors, today }: {
+export function HotelSearchForm({ initial, initialErrors, today, headingId = "hotel-search-heading", embedded = false, onSubmitValid }: {
   initial: SearchInput;
   initialErrors: SearchErrors;
   today: IsoDate;
+  headingId?: string;
+  embedded?: boolean;
+  onSubmitValid?: () => void;
 }) {
-  const { errors, isPending, clearError, submit } = useHotelSearchForm(initialErrors);
+  const { errors, isPending, clearError, submit } = useHotelSearchForm(initialErrors, onSubmitValid);
 
   return (
     <form
@@ -31,9 +35,10 @@ export function HotelSearchForm({ initial, initialErrors, today }: {
       action="/"
       autoComplete="off"
       onSubmit={submit}
-      aria-labelledby="hotel-search-heading"
+      onFocusCapture={preloadCalendar}
+      aria-labelledby={headingId}
       aria-busy={isPending}
-      className="rounded-3xl border border-slate-200 bg-white p-4 shadow-lg shadow-slate-950/5 sm:p-6 lg:p-8"
+      className={embedded ? undefined : "rounded-3xl border border-slate-200 bg-white p-4 shadow-lg shadow-slate-950/5 sm:p-6 lg:p-8"}
     >
       <div className="grid items-start gap-4 grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_repeat(2,minmax(0,1.2fr))_repeat(2,minmax(0,0.7fr))]">
         <div className="col-span-full lg:col-span-1">

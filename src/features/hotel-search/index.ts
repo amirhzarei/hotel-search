@@ -5,3 +5,6 @@ export { destinations } from "./model/destinations";
 export { formatStayDate, nightsBetween, todayInTehran } from "./model/stay-date";
 export { RetrySearchButton } from "./ui/retry-search-button";
 export type { OfferOptions } from "./model/offer-options";
+export type { IsoDate } from "./model/stay-date";
+export { SearchNavigation } from "./model/search-navigation";
+export { ResultsHeading } from "./ui/results-heading";
