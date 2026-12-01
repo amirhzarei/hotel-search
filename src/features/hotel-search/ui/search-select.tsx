@@ -1,15 +1,14 @@
-import type { ReactNode } from "react";
 import type { SearchField as FieldName } from "../model/search";
-import { ControlSelect } from "./control-select";
+import { ControlSelect, type ControlOption } from "./control-select";
 import { SearchField, searchFieldAttributes } from "./search-field";
 
-export function SearchSelect({ name, label, defaultValue, error, onChange, children }: {
-  name: Extract<FieldName, "destination" | "rooms" | "guests">;
+export function SearchSelect({ name, label, defaultValue, error, onChange, options }: {
+  name: Extract<FieldName, "rooms" | "guests">;
   label: string;
   defaultValue: string;
   error?: string;
   onChange: () => void;
-  children: ReactNode;
+  options: readonly ControlOption[];
 }) {
   return (
     <SearchField name={name} label={label} error={error}>
@@ -18,9 +17,9 @@ export function SearchSelect({ name, label, defaultValue, error, onChange, child
         name={name}
         defaultValue={defaultValue}
         onChange={onChange}
-      >
-        {children}
-      </ControlSelect>
+        options={options}
+        placeholder="انتخاب تعداد"
+      />
     </SearchField>
   );
 }

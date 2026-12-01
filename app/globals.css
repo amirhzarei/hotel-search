@@ -19,12 +19,13 @@
     @apply min-h-12 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 text-start text-sm font-medium text-slate-950 transition-colors enabled:hover:border-teal-700 enabled:hover:bg-white aria-invalid:border-rose-700 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-600;
   }
 
-  .field-select {
-    @apply appearance-none pe-9;
+  .field-menu {
+    @apply max-h-60 overflow-y-auto overscroll-contain rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg shadow-slate-950/10;
+    max-height: min(15rem, var(--available-height, 15rem));
   }
 
-  .field-select:has(option[value=""]:checked) {
-    @apply text-slate-600;
+  .field-menu-item {
+    @apply flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-lg px-3 text-sm text-slate-800 outline-none data-[highlighted]:bg-teal-50 data-[selected]:font-bold data-[selected]:text-teal-800;
   }
 
   .field-chevron {

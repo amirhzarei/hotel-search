@@ -9,7 +9,7 @@ import { ControlSelect } from "./control-select";
 import { OfferPriceRange } from "./offer-price-range";
 import { OfferStarFilter } from "./offer-star-filter";
 
-const sortOptions = Object.entries(offerSortLabels);
+const sortOptions = Object.entries(offerSortLabels).map(([value, label]) => ({ value, label }));
 
 export function OfferControls({ search, applied, offerPrices }: {
   search: HotelSearch;
@@ -38,9 +38,7 @@ export function OfferControls({ search, applied, offerPrices }: {
         <OfferStarFilter selected={applied.stars} />
         <div>
           <label htmlFor="hotel-offer-sort" className="mb-2 block text-sm font-bold text-slate-800">مرتب‌سازی</label>
-          <ControlSelect id="hotel-offer-sort" name="sort" defaultValue={applied.sort}>
-            {sortOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-          </ControlSelect>
+          <ControlSelect id="hotel-offer-sort" name="sort" defaultValue={applied.sort} options={sortOptions} />
         </div>
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
