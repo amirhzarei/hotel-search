@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition, type FormEvent } from "react";
 import { searchFields, validateSearch, type SearchErrors, type SearchField, type SearchInput } from "./search";
-import { searchHref } from "./search-query";
+import { searchHref, searchMatchesQuery } from "./search-query";
 import { todayInTehran } from "./stay-date";
 
 function readForm(form: HTMLFormElement): SearchInput {
@@ -46,10 +46,11 @@ export function useHotelSearchForm(initialErrors: SearchErrors) {
     }
 
     setErrors({});
-    const href = searchHref(result.search);
-    if (href !== `/${window.location.search}`) {
-      startTransition(() => router.push(href, { scroll: false }));
-    }
+    const currentQuery = new URLSearchParams(window.location.search);
+    startTransition(() => {
+      if (searchMatchesQuery(result.search, currentQuery)) router.refresh();
+      else router.push(searchHref(result.search), { scroll: false });
+    });
   }
 
   return { errors, isPending, clearError, submit };

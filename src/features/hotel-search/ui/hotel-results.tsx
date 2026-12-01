@@ -1,11 +1,13 @@
 import { searchHotels } from "../api/search-hotels";
+import type { OfferOptions } from "../model/offer-options";
+import { rankOffers } from "../model/rank-offers";
 import type { HotelSearch } from "../model/search";
 import { HotelCard } from "./hotel-card";
 import { formatCount } from "./hotel-result-format";
 import { ResultNotice } from "./result-notice";
 import { RetrySearchButton } from "./retry-search-button";
 
-export async function HotelResults({ search }: { search: HotelSearch }) {
+export async function HotelResults({ search, options }: { search: HotelSearch; options: OfferOptions }) {
   const result = await searchHotels(search);
 
   if (!result.ok) {
@@ -28,11 +30,21 @@ export async function HotelResults({ search }: { search: HotelSearch }) {
     );
   }
 
+  const offers = rankOffers(result.offers, options);
+  if (offers.length === 0) {
+    return (
+      <ResultNotice
+        heading="هیچ هتلی با این فیلترها پیدا نشد"
+        description="بازهٔ قیمت یا تعداد ستاره را تغییر دهید تا گزینه‌های بیشتری ببینید."
+      />
+    );
+  }
+
   return (
     <>
-      <p role="status" className="mb-3 text-sm font-bold text-slate-700">{formatCount(result.offers.length)} هتل موجود</p>
+      <p role="status" className="mb-3 text-sm font-bold text-slate-700">{formatCount(offers.length)} هتل موجود</p>
       <ul role="list" aria-label="هتل‌های موجود" className="grid gap-3">
-        {result.offers.map((offer) => <li key={offer.id}><HotelCard offer={offer} /></li>)}
+        {offers.map((offer) => <li key={offer.id}><HotelCard offer={offer} /></li>)}
       </ul>
     </>
   );

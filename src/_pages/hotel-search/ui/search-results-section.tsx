@@ -1,8 +1,8 @@
 import { Suspense } from "react";
-import { destinations, formatStayDate, nightsBetween, searchHref, type HotelSearch } from "@/features/hotel-search";
+import { destinations, formatStayDate, nightsBetween, OfferControls, searchHref, type HotelSearch, type OfferOptions } from "@/features/hotel-search";
 import { formatCount, HotelResults, ResultsLoading } from "@/features/hotel-search/index.server";
 
-export function SearchResultsSection({ search }: { search: HotelSearch }) {
+export function SearchResultsSection({ search, options }: { search: HotelSearch; options: OfferOptions }) {
   const nightCount = nightsBetween(search.checkIn, search.checkOut);
 
   return (
@@ -17,8 +17,9 @@ export function SearchResultsSection({ search }: { search: HotelSearch }) {
         </p>
         <p className="mt-1 text-sm leading-6 text-slate-600">نام هتل‌ها، قیمت‌ها و ظرفیت‌ها نمونه‌اند.</p>
       </header>
-      <Suspense key={searchHref(search)} fallback={<ResultsLoading />}>
-        <HotelResults search={search} />
+      <OfferControls search={search} applied={options} />
+      <Suspense key={searchHref(search, options)} fallback={<ResultsLoading />}>
+        <HotelResults search={search} options={options} />
       </Suspense>
     </section>
   );

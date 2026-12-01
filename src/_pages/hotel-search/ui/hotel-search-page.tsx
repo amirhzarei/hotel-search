@@ -1,5 +1,6 @@
 import {
   HotelSearchForm,
+  readOfferOptions,
   readSearchQuery,
   searchDefaults,
   searchFields,
@@ -11,7 +12,8 @@ import { HotelSearchShell } from "./hotel-search-shell";
 import { SearchResultsSection } from "./search-results-section";
 
 export async function HotelSearchPage({ searchParams }: { searchParams: Promise<SearchQuery> }) {
-  const input = readSearchQuery(await searchParams);
+  const query = await searchParams;
+  const input = readSearchQuery(query);
   const today = todayInTehran();
   const result = input ? validateSearch(input, today) : undefined;
   const initial = input ?? searchDefaults;
@@ -25,7 +27,7 @@ export async function HotelSearchPage({ searchParams }: { searchParams: Promise<
         initialErrors={result && !result.ok ? result.errors : {}}
         today={today}
       />
-      {search ? <SearchResultsSection search={search} /> : null}
+      {search ? <SearchResultsSection search={search} options={readOfferOptions(query)} /> : null}
     </HotelSearchShell>
   );
 }
