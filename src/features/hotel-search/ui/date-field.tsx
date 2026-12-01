@@ -4,11 +4,12 @@ import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import { formatStayDate, type IsoDate } from "../model/stay-date";
 import { loadCalendar, preloadCalendar } from "./calendar-loader";
+import { CalendarLoading } from "./calendar-loading";
 import { SearchField, searchFieldAttributes } from "./search-field";
 
 const StayCalendar = dynamic(loadCalendar, {
   ssr: false,
-  loading: () => <p role="status" className="grid min-h-64 place-items-center text-slate-700">در حال باز کردن تقویم…</p>,
+  loading: CalendarLoading,
 });
 
 export function DateField({ name, label, value, min, max, today, error, unavailable, onChange }: {

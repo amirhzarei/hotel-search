@@ -10,11 +10,20 @@ import { formatCount } from "./hotel-result-format";
 import { OfferFiltersPanel } from "./offer-filters-panel";
 import { ResultsToolbarSurface } from "./results-toolbar-surface";
 
-function UnavailableFilters({ loading }: { loading?: boolean }) {
+function UnavailableFilters() {
   return (
-    <button type="button" disabled aria-busy={loading} className="min-h-11 shrink-0 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-bold text-slate-500">
+    <button type="button" disabled className="min-h-11 shrink-0 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-bold text-slate-500">
       فیلتر و مرتب‌سازی
     </button>
+  );
+}
+
+function FiltersLoading() {
+  return (
+    <div role="status" className="grid min-h-11 min-w-32 place-items-center rounded-xl border border-slate-200 bg-white px-3">
+      <span className="sr-only">در حال بارگذاری فیلترها</span>
+      <span aria-hidden="true" className="loading-shape h-3.5 w-24 motion-safe:animate-pulse" />
+    </div>
   );
 }
 
@@ -44,7 +53,7 @@ export function ResultsToolbar({ search, options, today, response }: {
         </p>
         <div className="grid w-full grid-cols-2 items-center gap-2 md:flex md:w-auto md:shrink-0">
           <EditSearchPanel search={search} today={today} />
-          <Suspense fallback={<UnavailableFilters loading />}>
+          <Suspense fallback={<FiltersLoading />}>
             <FiltersControl search={search} options={options} response={response} />
           </Suspense>
         </div>

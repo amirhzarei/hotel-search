@@ -17,6 +17,27 @@ function calendarDay(page: Page, offset: number) {
   return page.getByRole("dialog").locator(`[data-day="${key}"]`).getByRole("button");
 }
 
+test("shows a calendar skeleton while its code is loading", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const scriptsReady = Promise.withResolvers<void>();
+  await page.route("**/_next/static/chunks/**", async (route) => {
+    if (route.request().resourceType() === "script") await scriptsReady.promise;
+    await route.continue();
+  });
+
+  const calendar = page.getByRole("dialog", { name: "تاریخ ورود" });
+  try {
+    await page.getByRole("button", { name: /^تاریخ ورود/ }).click();
+    await expect(calendar).toBeVisible();
+    await expect(calendar.getByRole("status")).toHaveText("در حال بارگذاری تقویم");
+    await expect(calendar.locator(".loading-shape").first()).toBeVisible();
+  } finally {
+    scriptsReady.resolve();
+  }
+  await expect(calendar.getByRole("grid")).toBeVisible();
+  await expect(calendar.getByText("در حال بارگذاری تقویم")).toBeHidden();
+});
+
 test("searches on mobile, respects calendar boundaries and keeps editing within reach", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
   await page.emulateMedia({ reducedMotion: "reduce" });
